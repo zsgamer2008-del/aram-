@@ -1,38 +1,32 @@
 .App {
-  text-align: center;
+  max-width: 400px;
+  width: 90%; /* Makes it responsive on smaller screens */
+  padding: 20px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  margin: 20px auto; /* Better vertical spacing on mobile */
 }
 
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
+/* Responsive adjustments for smaller screens */
+@media (max-width: 480px) {
+  .App {
+    margin-top: 50px; /* Less top margin on mobile */
+    padding: 15px;
+  }
+  
+  #deleteButton {
+    width: 60px;
+    height: 30px;
+    font-size: 0.8rem; /* Smaller text on small buttons */
   }
 }
 
-.App-header {
-  background-color: #282c34;
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  font-size: calc(10px + 2vmin);
-  color: white;
+/* Ensure the input group works well on mobile */
+.input-group {
+  flex-wrap: nowrap; /* Prevent wrapping on small screens */
 }
 
-.App-link {
-  color: #61dafb;
-}
-
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
+/* Make sure notes don't overflow */
+.list-group-item {
+  overflow: hidden;
 }
