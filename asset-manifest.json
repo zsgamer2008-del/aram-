@@ -1,0 +1,15 @@
+{
+  "files": {
+    "main.css": "/aram-/static/css/main.44845555.css",
+    "main.js": "/aram-/static/js/main.3404d0ea.js",
+    "static/js/453.96453769.chunk.js": "/aram-/static/js/453.96453769.chunk.js",
+    "index.html": "/aram-/index.html",
+    "main.44845555.css.map": "/aram-/static/css/main.44845555.css.map",
+    "main.3404d0ea.js.map": "/aram-/static/js/main.3404d0ea.js.map",
+    "453.96453769.chunk.js.map": "/aram-/static/js/453.96453769.chunk.js.map"
+  },
+  "entrypoints": [
+    "static/css/main.44845555.css",
+    "static/js/main.3404d0ea.js"
+  ]
+}
