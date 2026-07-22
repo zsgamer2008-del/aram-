@@ -1,10 +1,11 @@
 import React, { useState } from 'react';
 import { GoogleGenAI } from '@google/genai';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-// استيراد الأيقونات المحددة مباشرة من المكتبة
-import { faHouse, faGlobe, faAngleRight , faAngleLeft, faFileLines, faSpinner, faCircleCheck, faCircleXmark } from '@fortawesome/free-solid-svg-icons';
+import { faHouse, faGlobe, faAngleLeft, faFileLines, faSpinner, faCircleCheck, faCircleXmark } from '@fortawesome/free-solid-svg-icons';
 
-const ai = new GoogleGenAI({ apiKey: "AIzaSyCrNbinxcjm7q3IsZPw5T_QJnrGVSpFFvo" });
+// قراءة المفتاح بأمان من ملف البيئة .env
+const apiKey = process.env.REACT_APP_GEMINI_API_KEY;
+const ai = new GoogleGenAI({ apiKey: apiKey });
 
 // 1. تحويل الملف إلى Base64
 const fileToGenerativePart = (file) => {
@@ -153,7 +154,7 @@ function FileUploadBox({ label, id }) {
           borderColor: aiResult?.status === 'valid' ? '#10b981' : aiResult?.status === 'invalid' ? styles.colors.danger : '#d1d5db',
           backgroundColor: aiResult?.status === 'valid' ? '#f0fdf4' : aiResult?.status === 'invalid' ? '#fef2f2' : '#fafafa'
         }}>
-          <span style={{ fontSize: '28px', color: aiResult?.status === 'valid' ? '#10b981' : aiResult?.status === 'invalid' ? styles.colors.danger : styles.colors.teal }}>
+          <span style={{ fontSize: '24px', flexShrink: 0, color: aiResult?.status === 'valid' ? '#10b981' : aiResult?.status === 'invalid' ? styles.colors.danger : styles.colors.teal }}>
             {loading ? (
               <FontAwesomeIcon icon={faSpinner} spin />
             ) : aiResult?.status === 'valid' ? (
@@ -164,16 +165,17 @@ function FileUploadBox({ label, id }) {
               <FontAwesomeIcon icon={faFileLines} />
             )}
           </span>
-          <div style={{ display: 'flex', flexDirection: 'column', flex: 1 }}>
-            <span style={{ color: '#4b5563', fontSize: '16px', fontWeight: '600' }}>
+          <div style={{ display: 'flex', flexDirection: 'column', flex: 1, minWidth: 0 }}>
+            <span style={{ color: '#4b5563', fontSize: '15px', fontWeight: '600', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
               {loading ? 'جاري الفحص الدقيق بالذكاء الاصطناعي...' : fileName ? fileName : 'اضغط لاختيار الملف'}
             </span>
             {aiResult && (
               <span style={{
-                fontSize: '13px',
+                fontSize: '12px',
                 marginTop: '4px',
                 color: aiResult.status === 'valid' ? '#15803d' : styles.colors.dangerText,
-                fontWeight: '600'
+                fontWeight: '600',
+                wordBreak: 'break-word'
               }}>
                 {aiResult.message}
               </span>
@@ -300,13 +302,17 @@ export default function App() {
   const [studentType, setStudentType] = useState(null);
 
   return (
-    <div style={styles.container}>
-      <div style={styles.wrapper}>
-        {studentType === null && <Main onSelectType={setStudentType} />}
-        {studentType === 'resident' && <ResidentStudent onBack={() => setStudentType(null)} />}
-        {studentType === 'international' && <InternationalStudent onBack={() => setStudentType(null)} />}
+    <>
+      {/* تضمين أنماط الاستجابة Responsive Styles */}
+      <style>{responsiveStyles}</style>
+      <div style={styles.container}>
+        <div style={styles.wrapper}>
+          {studentType === null && <Main onSelectType={setStudentType} />}
+          {studentType === 'resident' && <ResidentStudent onBack={() => setStudentType(null)} />}
+          {studentType === 'international' && <InternationalStudent onBack={() => setStudentType(null)} />}
+        </div>
       </div>
-    </div>
+    </>
   );
 }
 
@@ -321,27 +327,39 @@ const aramColors = {
 
 const styles = {
   colors: aramColors,
-  container: { minHeight: '100vh', backgroundColor: '#f3f4f6', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '30px 20px', fontFamily: 'Segoe UI, Tahoma, sans-serif', direction: 'rtl' },
+  container: { minHeight: '100vh', backgroundColor: '#f3f4f6', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '16px', fontFamily: 'Segoe UI, Tahoma, sans-serif', direction: 'rtl', boxSizing: 'border-box' },
   wrapper: { width: '100%', maxWidth: '850px' },
-  card: { backgroundColor: '#ffffff', borderRadius: '20px', padding: '40px', boxShadow: '0 12px 30px -5px rgba(0, 0, 0, 0.08)', position: 'relative' },
+  card: { backgroundColor: '#ffffff', borderRadius: '20px', padding: 'clamp(20px, 4vw, 40px)', boxShadow: '0 12px 30px -5px rgba(0, 0, 0, 0.08)', position: 'relative', width: '100%', boxSizing: 'border-box' },
   logoContainer: { textAlign: 'center', marginBottom: '20px' },
-  logoImage: { height: '80px', borderRadius: '15px' },
-  headerGroup: { textAlign: 'center', marginBottom: '36px' },
-  title: { fontSize: '32px', fontWeight: '700', color: aramColors.teal, margin: '0 0 12px 0' },
-  formTitle: { fontSize: '28px', fontWeight: '600', color: aramColors.teal, margin: 0 },
-  subtitle: { fontSize: '18px', color: '#6b7280', margin: 0 },
-  buttonGrid: { display: 'grid', gap: '20px' },
-  primaryButton: { display: 'flex', alignItems: 'center', gap: '20px', padding: '22px 28px', backgroundColor: aramColors.tealLight, border: `2px solid ${aramColors.teal}`, borderRadius: '16px', cursor: 'pointer', textAlign: 'right', transition: 'transform 0.2s' },
-  secondaryButton: { display: 'flex', alignItems: 'center', gap: '20px', padding: '22px 28px', backgroundColor: aramColors.goldLight, border: `2px solid ${aramColors.gold}`, borderRadius: '16px', cursor: 'pointer', textAlign: 'right', transition: 'transform 0.2s' },
-  icon: { fontSize: '32px', display: 'flex', alignItems: 'center', justifyContent: 'center' },
-  buttonTitle: { fontSize: '20px', fontWeight: '700', color: '#111827' },
-  buttonSub: { fontSize: '15px', color: '#6b7280', marginTop: '4px' },
-  topRow: { display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '12px', borderBottom: '1px solid #eee', paddingBottom: '15px', marginTop: '10px' },
-  backButton: { background: 'none', border: 'none', color: aramColors.teal, fontSize: '25px', cursor: 'pointer', fontWeight: '700', display: 'flex', alignItems: 'center', gap: '8px' },
-  formGrid: { display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))', gap: '22px', marginTop: '32px', marginBottom: '36px' },
+  logoImage: { height: 'clamp(60px, 10vw, 80px)', maxWidth: '100%', objectFit: 'contain', borderRadius: '15px' },
+  headerGroup: { textAlign: 'center', marginBottom: '28px' },
+  title: { fontSize: 'clamp(22px, 4vw, 32px)', fontWeight: '700', color: aramColors.teal, margin: '0 0 10px 0', lineHeight: 1.2 },
+  formTitle: { fontSize: 'clamp(20px, 3.5vw, 28px)', fontWeight: '600', color: aramColors.teal, margin: 0 },
+  subtitle: { fontSize: 'clamp(14px, 2.5vw, 18px)', color: '#6b7280', margin: 0, lineHeight: 1.4 },
+  buttonGrid: { display: 'grid', gap: '16px' },
+  primaryButton: { display: 'flex', alignItems: 'center', gap: '16px', padding: '18px 22px', backgroundColor: aramColors.tealLight, border: `2px solid ${aramColors.teal}`, borderRadius: '16px', cursor: 'pointer', textAlign: 'right', transition: 'all 0.2s' },
+  secondaryButton: { display: 'flex', alignItems: 'center', gap: '16px', padding: '18px 22px', backgroundColor: aramColors.goldLight, border: `2px solid ${aramColors.gold}`, borderRadius: '16px', cursor: 'pointer', textAlign: 'right', transition: 'all 0.2s' },
+  icon: { fontSize: '28px', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 },
+  buttonTitle: { fontSize: '18px', fontWeight: '700', color: '#111827' },
+  buttonSub: { fontSize: '14px', color: '#6b7280', marginTop: '4px' },
+  topRow: { display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '12px', borderBottom: '1px solid #eee', paddingBottom: '15px', marginTop: '10px', gap: '10px', flexWrap: 'wrap' },
+  backButton: { background: 'none', border: 'none', color: aramColors.teal, fontSize: 'clamp(18px, 3vw, 22px)', cursor: 'pointer', fontWeight: '700', display: 'flex', alignItems: 'center', gap: '8px', padding: 0 },
+  formGrid: { display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: '16px', marginTop: '24px', marginBottom: '24px' },
   fileCard: { display: 'flex', flexDirection: 'column' },
-  fileLabel: { display: 'flex', flexDirection: 'column', gap: '8px', cursor: 'pointer' },
-  fileLabelText: { fontSize: '17px', fontWeight: '600', color: '#374151' },
-  dropZone: { display: 'flex', alignItems: 'center', gap: '14px', padding: '16px 18px', border: '2px dashed #d1d5db', borderRadius: '12px', transition: 'all 0.3s' },
-  videoLink: { marginTop: '8px', fontSize: '13px', color: aramColors.teal, fontWeight: '600', textDecoration: 'none', display: 'inline-block' }
+  fileLabel: { display: 'flex', flexDirection: 'column', gap: '8px', cursor: 'pointer', width: '100%' },
+  fileLabelText: { fontSize: '15px', fontWeight: '600', color: '#374151' },
+  dropZone: { display: 'flex', alignItems: 'center', gap: '12px', padding: '14px 16px', border: '2px dashed #d1d5db', borderRadius: '12px', transition: 'all 0.3s', minHeight: '60px', boxSizing: 'border-box' },
+  videoLink: { marginTop: '8px', fontSize: '12px', color: aramColors.teal, fontWeight: '600', textDecoration: 'none', display: 'inline-block', wordBreak: 'break-word' }
 };
+
+const responsiveStyles = `
+  * {
+    box-sizing: border-box;
+  }
+  @media (max-width: 480px) {
+    button {
+      flex-direction: row !important;
+      padding: 14px 16px !important;
+    }
+  }
+`;
