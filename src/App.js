@@ -152,7 +152,7 @@ function FileUploadBox({ label, id }) {
           borderColor: aiResult?.status === 'valid' ? '#10b981' : aiResult?.status === 'invalid' ? styles.colors.danger : '#d1d5db',
           backgroundColor: aiResult?.status === 'valid' ? '#f0fdf4' : aiResult?.status === 'invalid' ? '#fef2f2' : '#fafafa'
         }}>
-          <span style={{ fontSize: '22px', flexShrink: 0, color: aiResult?.status === 'valid' ? '#10b981' : aiResult?.status === 'invalid' ? styles.colors.danger : styles.colors.teal }}>
+          <span style={{ fontSize: 'clamp(18px, 3vw, 22px)', flexShrink: 0, color: aiResult?.status === 'valid' ? '#10b981' : aiResult?.status === 'invalid' ? styles.colors.danger : styles.colors.teal }}>
             {loading ? (
               <FontAwesomeIcon icon={faSpinner} spin />
             ) : aiResult?.status === 'valid' ? (
@@ -169,12 +169,12 @@ function FileUploadBox({ label, id }) {
             </span>
             {aiResult && (
               <span style={{
-                fontSize: '12px',
+                fontSize: 'clamp(11px, 1.8vw, 13px)',
                 marginTop: '4px',
                 color: aiResult.status === 'valid' ? '#15803d' : styles.colors.dangerText,
                 fontWeight: '600',
                 wordBreak: 'break-word',
-                lineHeight: 1.3
+                lineHeight: 1.4
               }}>
                 {aiResult.message}
               </span>
@@ -234,6 +234,7 @@ function Main({ onSelectType }) {
             <div style={styles.buttonTitle}>طالب مقيم</div>
             <div style={styles.buttonSub}>الطلاب المقيمون داخل المملكة</div>
           </div>
+          <FontAwesomeIcon icon={faAngleRight} style={{ marginRight: 'auto', color: styles.colors.teal, fontSize: 'clamp(14px, 2vw, 18px)' }} />
         </button>
 
         <button style={styles.secondaryButton} onClick={() => onSelectType('international')}>
@@ -244,6 +245,7 @@ function Main({ onSelectType }) {
             <div style={styles.buttonTitle}>طالب دولي</div>
             <div style={styles.buttonSub}>الطلاب المتقدمون من خارج المملكة</div>
           </div>
+          <FontAwesomeIcon icon={faAngleRight} style={{ marginRight: 'auto', color: styles.colors.gold, fontSize: 'clamp(14px, 2vw, 18px)' }} />
         </button>
       </div>
     </div>
@@ -331,116 +333,193 @@ const styles = {
     display: 'flex', 
     alignItems: 'center', 
     justifyContent: 'center', 
-    padding: '12px', 
+    padding: 'clamp(8px, 2vw, 16px)', 
     fontFamily: 'system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif', 
     direction: 'rtl', 
     boxSizing: 'border-box' 
   },
-  wrapper: { width: '100%', maxWidth: '850px', margin: '0 auto' },
+  wrapper: { 
+    width: '100%', 
+    maxWidth: '850px', 
+    margin: '0 auto',
+    padding: 'clamp(4px, 1vw, 8px)'
+  },
   card: { 
     backgroundColor: '#ffffff', 
-    borderRadius: '16px', 
-    padding: 'clamp(16px, 4vw, 36px)', 
+    borderRadius: 'clamp(12px, 2vw, 20px)', 
+    padding: 'clamp(12px, 3vw, 32px)', 
     boxShadow: '0 8px 20px -5px rgba(0, 0, 0, 0.06)', 
     width: '100%', 
     boxSizing: 'border-box' 
   },
-  logoContainer: { textAlign: 'center', marginBottom: '16px' },
-  logoImage: { height: 'clamp(50px, 8vw, 75px)', maxWidth: '100%', objectFit: 'contain', borderRadius: '12px' },
-  headerGroup: { textAlign: 'center', marginBottom: '24px' },
-  title: { fontSize: 'clamp(20px, 4vw, 28px)', fontWeight: '700', color: aramColors.teal, margin: '0 0 8px 0', lineHeight: 1.3 },
-  formTitle: { fontSize: 'clamp(18px, 3.5vw, 24px)', fontWeight: '600', color: aramColors.teal, margin: 0 },
-  subtitle: { fontSize: 'clamp(13px, 2.5vw, 16px)', color: '#6b7280', margin: 0, lineHeight: 1.4 },
-  buttonGrid: { display: 'grid', gap: '12px' },
+  logoContainer: { textAlign: 'center', marginBottom: 'clamp(10px, 2vw, 20px)' },
+  logoImage: { 
+    height: 'clamp(40px, 6vw, 70px)', 
+    maxWidth: '100%', 
+    objectFit: 'contain', 
+    borderRadius: 'clamp(8px, 1.5vw, 14px)' 
+  },
+  headerGroup: { textAlign: 'center', marginBottom: 'clamp(16px, 3vw, 28px)' },
+  title: { 
+    fontSize: 'clamp(18px, 3.5vw, 28px)', 
+    fontWeight: '700', 
+    color: aramColors.teal, 
+    margin: '0 0 6px 0', 
+    lineHeight: 1.3 
+  },
+  formTitle: { 
+    fontSize: 'clamp(16px, 3vw, 24px)', 
+    fontWeight: '600', 
+    color: aramColors.teal, 
+    margin: 0,
+    lineHeight: 1.3
+  },
+  subtitle: { 
+    fontSize: 'clamp(12px, 2vw, 16px)', 
+    color: '#6b7280', 
+    margin: 0, 
+    lineHeight: 1.5 
+  },
+  buttonGrid: { 
+    display: 'grid', 
+    gap: 'clamp(10px, 1.5vw, 16px)',
+    gridTemplateColumns: '1fr',
+    '@media (min-width: 600px)': {
+      gridTemplateColumns: '1fr 1fr'
+    }
+  },
   primaryButton: { 
     display: 'flex', 
     alignItems: 'center', 
-    gap: '14px', 
-    padding: '16px 20px', 
+    gap: 'clamp(10px, 1.5vw, 16px)', 
+    padding: 'clamp(14px, 2.5vw, 20px) clamp(16px, 2.5vw, 24px)', 
     backgroundColor: aramColors.tealLight, 
     border: `2px solid ${aramColors.teal}`, 
-    borderRadius: '14px', 
+    borderRadius: 'clamp(12px, 1.5vw, 16px)', 
     cursor: 'pointer', 
     textAlign: 'right', 
-    transition: 'transform 0.1s ease, background-color 0.2s' 
+    transition: 'transform 0.1s ease, background-color 0.2s',
+    width: '100%',
+    minHeight: 'clamp(60px, 10vw, 80px)'
   },
   secondaryButton: { 
     display: 'flex', 
     alignItems: 'center', 
-    gap: '14px', 
-    padding: '16px 20px', 
+    gap: 'clamp(10px, 1.5vw, 16px)', 
+    padding: 'clamp(14px, 2.5vw, 20px) clamp(16px, 2.5vw, 24px)', 
     backgroundColor: aramColors.goldLight, 
     border: `2px solid ${aramColors.gold}`, 
-    borderRadius: '14px', 
+    borderRadius: 'clamp(12px, 1.5vw, 16px)', 
     cursor: 'pointer', 
     textAlign: 'right', 
-    transition: 'transform 0.1s ease, background-color 0.2s' 
+    transition: 'transform 0.1s ease, background-color 0.2s',
+    width: '100%',
+    minHeight: 'clamp(60px, 10vw, 80px)'
   },
-  icon: { fontSize: '24px', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 },
-  buttonTitle: { fontSize: '16px', fontWeight: '700', color: '#111827' },
-  buttonSub: { fontSize: '13px', color: '#6b7280', marginTop: '2px' },
+  icon: { 
+    fontSize: 'clamp(20px, 3.5vw, 28px)', 
+    display: 'flex', 
+    alignItems: 'center', 
+    justifyContent: 'center', 
+    flexShrink: 0,
+    minWidth: 'clamp(30px, 5vw, 40px)'
+  },
+  buttonTitle: { 
+    fontSize: 'clamp(14px, 2vw, 18px)', 
+    fontWeight: '700', 
+    color: '#111827',
+    lineHeight: 1.2
+  },
+  buttonSub: { 
+    fontSize: 'clamp(11px, 1.5vw, 14px)', 
+    color: '#6b7280', 
+    marginTop: '2px',
+    lineHeight: 1.3
+  },
   topRow: { 
     display: 'flex', 
     justifyContent: 'space-between', 
     alignItems: 'center', 
-    marginBottom: '12px', 
+    marginBottom: 'clamp(10px, 1.5vw, 16px)', 
     borderBottom: '1px solid #eee', 
-    paddingBottom: '12px', 
-    marginTop: '6px', 
-    gap: '8px' 
+    paddingBottom: 'clamp(10px, 1.5vw, 16px)', 
+    marginTop: '4px', 
+    gap: '8px',
+    flexWrap: 'wrap'
   },
   backButton: { 
     background: 'none', 
     border: 'none', 
     color: aramColors.teal, 
-    fontSize: 'clamp(15px, 3vw, 18px)', 
+    fontSize: 'clamp(14px, 2.5vw, 18px)', 
     cursor: 'pointer', 
     fontWeight: '700', 
     display: 'flex', 
     alignItems: 'center', 
     gap: '6px', 
-    padding: '4px 8px',
-    borderRadius: '8px'
+    padding: 'clamp(6px, 1vw, 10px) clamp(8px, 1.5vw, 14px)',
+    borderRadius: '8px',
+    transition: 'background-color 0.2s',
+    whiteSpace: 'nowrap',
+    minHeight: '44px'
   },
   formGrid: { 
     display: 'grid', 
-    gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', 
-    gap: '14px', 
-    marginTop: '20px', 
-    marginBottom: '16px' 
+    gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 280px), 1fr))', 
+    gap: 'clamp(12px, 2vw, 18px)', 
+    marginTop: 'clamp(16px, 3vw, 24px)', 
+    marginBottom: 'clamp(12px, 2vw, 16px)' 
   },
-  fileCard: { display: 'flex', flexDirection: 'column' },
-  fileLabel: { display: 'flex', flexDirection: 'column', gap: '6px', cursor: 'pointer', width: '100%' },
-  fileLabelText: { fontSize: '14px', fontWeight: '600', color: '#374151' },
+  fileCard: { 
+    display: 'flex', 
+    flexDirection: 'column',
+    width: '100%'
+  },
+  fileLabel: { 
+    display: 'flex', 
+    flexDirection: 'column', 
+    gap: 'clamp(4px, 0.8vw, 8px)', 
+    cursor: 'pointer', 
+    width: '100%' 
+  },
+  fileLabelText: { 
+    fontSize: 'clamp(13px, 1.8vw, 15px)', 
+    fontWeight: '600', 
+    color: '#374151',
+    lineHeight: 1.3
+  },
   dropZone: { 
     display: 'flex', 
     alignItems: 'center', 
-    gap: '10px', 
-    padding: '12px 14px', 
+    gap: 'clamp(8px, 1.5vw, 14px)', 
+    padding: 'clamp(10px, 1.8vw, 16px) clamp(12px, 2vw, 18px)', 
     border: '2px dashed #d1d5db', 
-    borderRadius: '10px', 
+    borderRadius: 'clamp(8px, 1.5vw, 12px)', 
     transition: 'all 0.2s', 
-    minHeight: '56px', 
-    boxSizing: 'border-box' 
+    minHeight: 'clamp(52px, 8vw, 64px)', 
+    boxSizing: 'border-box',
+    width: '100%'
   },
   fileNameText: { 
     color: '#4b5563', 
-    fontSize: '14px', 
+    fontSize: 'clamp(12px, 1.6vw, 14px)', 
     width: '100%', 
     overflow: 'hidden', 
     textOverflow: 'ellipsis', 
     whiteSpace: 'nowrap',
-    display: 'block'
+    display: 'block',
+    lineHeight: 1.3
   },
   videoLink: { 
-    marginTop: '6px', 
-    fontSize: '12px', 
+    marginTop: 'clamp(4px, 0.8vw, 8px)', 
+    fontSize: 'clamp(11px, 1.5vw, 13px)', 
     color: aramColors.teal, 
     fontWeight: '600', 
     textDecoration: 'none', 
     display: 'inline-block', 
     wordBreak: 'break-word',
-    lineHeight: 1.3
+    lineHeight: 1.4,
+    padding: '4px 0'
   }
 };
 
@@ -452,13 +531,80 @@ const responsiveCSS = `
   body {
     margin: 0;
     padding: 0;
+    min-height: 100vh;
   }
   button:active {
-    transform: scale(0.98);
+    transform: scale(0.97);
   }
-  @media (max-width: 480px) {
-    .fileCard {
-      margin-bottom: 4px;
+  button:focus-visible {
+    outline: 2px solid #1A7F84;
+    outline-offset: 2px;
+  }
+  
+  /* تحسينات للشاشات الصغيرة جداً */
+  @media (max-width: 380px) {
+    .dropZone {
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    .fileNameText {
+      white-space: normal;
+      word-break: break-word;
+      text-align: center;
+    }
+  }
+  
+  /* تحسينات للأجهزة اللوحية */
+  @media (min-width: 481px) and (max-width: 768px) {
+    .formGrid {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+  
+  /* تحسينات للشاشات الكبيرة */
+  @media (min-width: 769px) {
+    .formGrid {
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    }
+  }
+  
+  /* تحسينات للطباعة */
+  @media print {
+    .container {
+      padding: 0 !important;
+    }
+    .card {
+      box-shadow: none !important;
+      border: 1px solid #ddd !important;
+    }
+    button {
+      display: none !important;
+    }
+  }
+  
+  /* تحسينات للوضع الداكن (اختياري) */
+  @media (prefers-color-scheme: dark) {
+    .container {
+      background-color: #1a1a1a;
+    }
+    .card {
+      background-color: #2d2d2d;
+    }
+    .title, .formTitle {
+      color: #4db8b0;
+    }
+    .subtitle {
+      color: #9ca3af;
+    }
+    .dropZone {
+      background-color: #3d3d3d;
+      border-color: #555;
+    }
+    .fileNameText {
+      color: #d1d5db;
+    }
+    .fileLabelText {
+      color: #e5e7eb;
     }
   }
 `;
