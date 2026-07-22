@@ -166,7 +166,7 @@ function FileUploadBox({ label, id }) {
             )}
           </span>
           <div style={{ display: 'flex', flexDirection: 'column', flex: 1, minWidth: 0 }}>
-            <span style={{ color: '#4b5563', fontSize: '15px', fontWeight: '600', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+            <span style={{ color: '#4b5563', fontSize: '15px', width: 'auto', maxWidth: '600px', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
               {loading ? 'جاري الفحص الدقيق بالذكاء الاصطناعي...' : fileName ? fileName : 'اضغط لاختيار الملف'}
             </span>
             {aiResult && (
